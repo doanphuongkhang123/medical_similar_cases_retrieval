@@ -173,7 +173,13 @@ ssh brev-h100 \
    nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader'
 ```
 
-- Never kill, pause, renice, or interfere with another user's process.
+- Leave other users' processes alone unless the user confirms an active,
+  advance GPU reservation and explicitly authorizes stopping competing jobs.
+  During that reservation, stop only jobs occupying the reserved GPU(s) as
+  needed to reclaim the booked capacity. Recheck GPU assignment, PID and
+  job identity immediately before signaling. Prefer graceful termination,
+  record the affected PIDs and verify released memory. Do not stop unrelated
+  jobs, disable services, or change other users' scheduling settings.
 - When feasibility or OOM behavior is uncertain, first run one deliberately
   bounded CUDA smoke using the real production batch/configuration whenever
   possible. An explicit per-process CUDA memory cap may be used to reproduce a
